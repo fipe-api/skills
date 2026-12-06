@@ -24,10 +24,35 @@ Add the marketplace and install the plugin:
 
 The plugin adds the `fipe` MCP server from `.mcp.json`.
 
+## Install in GitHub Copilot CLI
+
+Add the marketplace and install the plugin:
+
+```sh
+copilot plugin marketplace add fipe-api/skills
+copilot plugin install fipe@fipe-api
+```
+
+The plugin adds the `fipe` MCP server from `mcp.json`.
+
+## Install in VS Code
+
+1. Open the Command Palette.
+2. Run **Chat: Install Plugin From Source**.
+3. Enter `https://github.com/fipe-api/skills.git`.
+
 ## Install the MCP server only
+
+Claude Code:
 
 ```sh
 claude mcp add --transport http fipe https://mcp.fipe.api.br/mcp
+```
+
+GitHub Copilot CLI:
+
+```sh
+copilot mcp add --transport http fipe https://mcp.fipe.api.br/mcp
 ```
 
 ## Other agents
@@ -36,7 +61,12 @@ Each skill is a folder in `skills/` with a `SKILL.md` file. Copy the folders to 
 
 ## Authentication
 
-The MCP server uses OAuth. After you install the plugin, run `/mcp`, select `fipe` and sign in.
+The MCP server uses OAuth. Sign in after you install the plugin.
+
+| Agent | Sign-in |
+| --- | --- |
+| Claude Code | Run `/mcp`, select `fipe` and sign in. |
+| GitHub Copilot CLI | Start a session. Copilot opens the sign-in page in the browser when it connects to the `fipe` server. |
 
 `get_vehicle_by_plate` and `get_price_history` need a FIPE API subscription. The other tools are free.
 
@@ -47,6 +77,8 @@ The MCP server uses OAuth. After you install the plugin, run `/mcp`, select `fip
   plugin.json
   marketplace.json
 .mcp.json
+plugin.json
+mcp.json
 skills/
   fipe-price-lookup/SKILL.md
   fipe-plate-lookup/SKILL.md
@@ -57,6 +89,17 @@ skills/
   fipe-csharp-sdk/SKILL.md
   fipe-csharp-sdk/references/recipes.md
 ```
+
+| File | Agent |
+| --- | --- |
+| `.claude-plugin/plugin.json` | Claude Code |
+| `.mcp.json` | Claude Code |
+| `plugin.json` | GitHub Copilot. The file uses the [Agent Plugins 1.0](https://agent-plugins.org) format. |
+| `mcp.json` | GitHub Copilot. The file uses the Agent Plugins 1.0 format. |
+| `.claude-plugin/marketplace.json` | Claude Code and GitHub Copilot |
+| `skills/` | Claude Code and GitHub Copilot |
+
+The two manifests contain the same name, description and version. The two MCP files contain the same server URL. When you change one file, make the same change in the other file.
 
 ## Evals
 
